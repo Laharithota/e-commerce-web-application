@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Commerce Store</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">ShopEase</div>
+    <div class="actions">
+      <button id="loginBtn">Login / Register</button>
+      <button id="ordersBtn">My Orders</button>
+      <button id="adminBtn" class="hidden">Admin Dashboard</button>
+      <button id="cartBtn">Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Welcome to ShopEase</h1>
+      <p>Browse products, add to cart, and checkout in a single app.</p>
+    </section>
+
+    <section class="search-panel">
+      <input id="productSearch" type="search" placeholder="Search products..." />
+      <select id="categoryFilter">
+        <option value="all">All Categories</option>
+        <option value="Footwear">Footwear</option>
+        <option value="Electronics">Electronics</option>
+        <option value="Wearables">Wearables</option>
+        <option value="General">General</option>
+      </select>
+    </section>
+
+    <section id="productList" class="product-grid"></section>
+  </main>
+
+  <aside id="cartDrawer" class="drawer hidden">
+    <div class="drawer-header">
+      <h2>Your Cart</h2>
+      <button id="closeCart">Close</button>
+    </div>
+    <div id="cartItems"></div>
+    <div class="cart-footer">
+      <div>Total: $<span id="cartTotal">0.00</span></div>
+      <button id="checkoutBtn">Checkout</button>
+    </div>
+  </aside>
+
+  <div id="authModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close-modal" id="closeAuth">×</button>
+      <h2 id="authTitle">Login</h2>
+      <form id="authForm">
+        <input type="text" id="nameField" placeholder="Name" class="hidden" />
+        <input type="email" id="emailField" placeholder="Email" required />
+        <input type="password" id="passwordField" placeholder="Password" required />
+        <button type="submit">Submit</button>
+      </form>
+      <p id="switchAuthText">Don't have an account? <span id="switchAuth">Register</span></p>
+    </div>
+  </div>
+
+  <div id="checkoutModal" class="modal hidden">
+    <div class="modal-content">
+      <button class="close-modal" id="closeCheckout">×</button>
+      <h2>Checkout</h2>
+      <p>Shipping and payment are simplified for demo purposes.</p>
+      <button id="placeOrderBtn">Place Order</button>
+    </div>
+  </div>
+
+  <script src="scripts/auth.js"></script>
+  <script src="scripts/main.js"></script>
+</body>
+</html>
